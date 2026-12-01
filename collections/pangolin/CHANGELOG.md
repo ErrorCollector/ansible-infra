@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.3](https://github.com/ErrorCollector/ansible-infra/compare/pangolin-v0.3.2...pangolin-v0.3.3) (2026-12-01)
+
+
+### Bug Fixes
+
+* **pangolin:** update docker.io/fosrl/pangolin docker tag to v1.27.2 ([#68](https://github.com/ErrorCollector/ansible-infra/issues/68)) ([d838489](https://github.com/ErrorCollector/ansible-infra/commit/d838489b5231f2574b0776faca841198170dc2d9))
+
 ## [0.3.2](https://github.com/ErrorCollector/ansible-infra/compare/pangolin-v0.3.1...pangolin-v0.3.2) (2026-11-24)
 
 
