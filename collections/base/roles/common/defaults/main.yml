@@ -19,7 +19,7 @@ common_docker_log_max_size: 100m
 common_docker_log_max_file: "3"
 
 # renovate: datasource=github-releases depName=ajeetdsouza/zoxide extractVersion=^v(?<version>.+)$
-common_zoxide_version: "0.10.0"
+common_zoxide_version: "0.11.0"
 # SHA256 of the release archives (GitHub asset digests). A version update needs the new values,
 # until then the download fails on purpose and CI (scripts/check-checksums.py) fails.
 common_zoxide_checksums:
