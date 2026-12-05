@@ -2,7 +2,7 @@
 # Started with --project-directory <project repo>, so ./ is the project repo.
 services:
     ansible:
-        image: alpine/ansible:2.21.0
+        image: alpine/ansible:2.22.0
         volumes:
             - ./:/work
             - ~/.ssh:/root/.ssh:ro
