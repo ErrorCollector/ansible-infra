@@ -85,7 +85,7 @@ variables:
         -   when: on_success
 
 .infra:job:
-    image: alpine/ansible:2.21.0
+    image: alpine/ansible:2.22.0
     variables:
         ANSIBLE_HOST_KEY_CHECKING: "True"
         # Runner build dirs are often world writable: Ansible ignores ./ansible.cfg there unless it is named explicitly
