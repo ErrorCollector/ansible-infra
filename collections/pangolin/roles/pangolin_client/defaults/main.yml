@@ -1,5 +1,5 @@
 # renovate: datasource=docker depName=docker.io/fosrl/pangolin-cli
-pangolin_client_version: "0.23.0"
+pangolin_client_version: "0.24.1"
 pangolin_client_image: fosrl/pangolin-cli
 
 pangolin_client_dir: /opt/pangolin-client
