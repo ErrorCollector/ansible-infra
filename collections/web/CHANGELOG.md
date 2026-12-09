@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.3](https://github.com/ErrorCollector/ansible-infra/compare/web-v0.3.2...web-v0.3.3) (2026-12-09)
+
+
+### Bug Fixes
+
+* **web:** clone traefik local plugins without depth ([#82](https://github.com/ErrorCollector/ansible-infra/issues/82)) ([bb822a2](https://github.com/ErrorCollector/ansible-infra/commit/bb822a232a2c2bfabbb7786a5fb4cc2f53b5b45f))
+
 ## [0.3.2](https://github.com/ErrorCollector/ansible-infra/compare/web-v0.3.1...web-v0.3.2) (2026-12-09)
 
 
