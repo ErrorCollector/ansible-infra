@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.3.5](https://github.com/ErrorCollector/ansible-infra/compare/pangolin-v0.3.4...pangolin-v0.3.5) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** update docker.io/fosrl/newt docker tag to v1.22.1 ([#76](https://github.com/ErrorCollector/ansible-infra/issues/76)) ([700506b](https://github.com/ErrorCollector/ansible-infra/commit/700506b3aa9f374ce98b23c00777eab4db5871c0))
+* **deps:** update docker.io/fosrl/pangolin-cli docker tag to v0.24.1 ([#77](https://github.com/ErrorCollector/ansible-infra/issues/77)) ([b386be5](https://github.com/ErrorCollector/ansible-infra/commit/b386be56862b2ab784da0fddee8194c9c460b1f3))
+* **deps:** update docker.io/library/traefik docker tag to v3.8.1 ([#75](https://github.com/ErrorCollector/ansible-infra/issues/75)) ([8b0b7b0](https://github.com/ErrorCollector/ansible-infra/commit/8b0b7b05e75169d738dd22b0b632581748085d6e))
+* **pangolin:** update docker.io/fosrl/pangolin docker tag to v1.28.2 ([#78](https://github.com/ErrorCollector/ansible-infra/issues/78)) ([9d082af](https://github.com/ErrorCollector/ansible-infra/commit/9d082af8f7fa4203e5f2ffc8969fac9cac559238))
+
 ## [0.3.4](https://github.com/ErrorCollector/ansible-infra/compare/pangolin-v0.3.3...pangolin-v0.3.4) (2026-12-09)
 
 
