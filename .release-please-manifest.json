@@ -2,5 +2,5 @@
     "collections/base": "0.11.2",
     "collections/pangolin": "0.3.5",
     "collections/gitlab": "0.6.3",
-    "collections/web": "0.3.2"
+    "collections/web": "0.3.3"
 }
