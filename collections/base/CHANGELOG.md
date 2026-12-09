@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.2](https://github.com/ErrorCollector/ansible-infra/compare/base-v0.11.1...base-v0.11.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** update dependency ajeetdsouza/zoxide to v0.11.0 ([#71](https://github.com/ErrorCollector/ansible-infra/issues/71)) ([814f843](https://github.com/ErrorCollector/ansible-infra/commit/814f843d2060b5e9b50067480d5706fe4a642531))
+
 ## [0.11.1](https://github.com/ErrorCollector/ansible-infra/compare/base-v0.11.0...base-v0.11.1) (2026-12-09)
 
 
