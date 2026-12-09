@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.4](https://github.com/ErrorCollector/ansible-infra/compare/pangolin-v0.3.3...pangolin-v0.3.4) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** update docker.io/fosrl/newt docker tag to v1.21.0 ([#72](https://github.com/ErrorCollector/ansible-infra/issues/72)) ([91f404e](https://github.com/ErrorCollector/ansible-infra/commit/91f404ef2a6b4ed0a7cb8af441d4aa17b2b8daab))
+
 ## [0.3.3](https://github.com/ErrorCollector/ansible-infra/compare/pangolin-v0.3.2...pangolin-v0.3.3) (2026-12-01)
 
 

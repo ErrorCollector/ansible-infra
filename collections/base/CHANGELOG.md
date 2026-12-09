@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.1](https://github.com/ErrorCollector/ansible-infra/compare/base-v0.11.0...base-v0.11.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** update alpine/ansible docker tag to v2.22.0 ([#73](https://github.com/ErrorCollector/ansible-infra/issues/73)) ([5da6363](https://github.com/ErrorCollector/ansible-infra/commit/5da63632e7becf8aa61d7f542ef7962cec0e1f47))
+
 ## [0.11.0](https://github.com/ErrorCollector/ansible-infra/compare/base-v0.10.2...base-v0.11.0) (2026-11-22)
 
 
