@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.3](https://github.com/ErrorCollector/ansible-infra/compare/gitlab-v0.6.2...gitlab-v0.6.3) (2026-12-09)
+
+
+### Bug Fixes
+
+* **gitlab:** update gitlab/gitlab-ce docker tag to v19.6.3 ([#80](https://github.com/ErrorCollector/ansible-infra/issues/80)) ([fecb45a](https://github.com/ErrorCollector/ansible-infra/commit/fecb45a72d1dd0a24bbf918637cffcc3eb79a140))
+* **gitlab:** update gitlab/gitlab-runner docker tag to alpine-v19.6.2 ([#70](https://github.com/ErrorCollector/ansible-infra/issues/70)) ([a05b0f5](https://github.com/ErrorCollector/ansible-infra/commit/a05b0f59f5bf87ef631f8c09320eebe3e6440038))
+
 ## [0.6.2](https://github.com/ErrorCollector/ansible-infra/compare/gitlab-v0.6.1...gitlab-v0.6.2) (2026-11-26)
 
 
