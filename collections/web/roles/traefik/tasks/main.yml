@@ -34,12 +34,13 @@
 
 # Traefik loads local plugins only when it starts, a new version needs a restart.
 # The path below src/ has to match the module path in go.mod.
+# No depth: with depth, ansible.builtin.git fails on an existing checkout at a tag (detached HEAD)
+# with "'NoneType' object has no attribute 'startswith'" (ansible-core >= 2.21).
 -   name: Deploy local plugins
     ansible.builtin.git:
         repo: "{{ item.repo }}"
         dest: "{{ traefik_dir }}/plugins-local/src/{{ item.module }}"
         version: "{{ item.version }}"
-        depth: 1
     loop: "{{ traefik_local_plugins }}"
     loop_control:
         label: "{{ item.name }} {{ item.version }}"
