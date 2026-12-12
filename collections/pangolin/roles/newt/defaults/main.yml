@@ -1,5 +1,5 @@
 # renovate: datasource=docker depName=docker.io/fosrl/newt
-newt_version: "1.22.1"
+newt_version: "1.22.2"
 newt_image: fosrl/newt
 
 # One Newt container per site (see meta/argument_specs.yml). A site without id is skipped on that host,
