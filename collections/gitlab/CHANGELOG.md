@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.4](https://github.com/ErrorCollector/ansible-infra/compare/gitlab-v0.6.3...gitlab-v0.6.4) (2026-12-15)
+
+
+### Bug Fixes
+
+* **gitlab:** update gitlab/gitlab-ce docker tag to v19.6.4 ([#90](https://github.com/ErrorCollector/ansible-infra/issues/90)) ([59a6292](https://github.com/ErrorCollector/ansible-infra/commit/59a6292f111022d521b99194d426b3aefb2c7d7c))
+
 ## [0.6.3](https://github.com/ErrorCollector/ansible-infra/compare/gitlab-v0.6.2...gitlab-v0.6.3) (2026-12-09)
 
 
