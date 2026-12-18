@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.4](https://github.com/ErrorCollector/ansible-infra/compare/web-v0.3.3...web-v0.3.4) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** update docker.io/library/traefik docker tag to v3.8.3 ([#87](https://github.com/ErrorCollector/ansible-infra/issues/87)) ([c55c36a](https://github.com/ErrorCollector/ansible-infra/commit/c55c36a5ef59f18744e71c99b1adedf98f85e8d2))
+
 ## [0.3.3](https://github.com/ErrorCollector/ansible-infra/compare/web-v0.3.2...web-v0.3.3) (2026-12-09)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.5](https://github.com/ErrorCollector/ansible-infra/compare/gitlab-v0.6.4...gitlab-v0.6.5) (2026-12-18)
+
+
+### Bug Fixes
+
+* **gitlab:** update gitlab ([#92](https://github.com/ErrorCollector/ansible-infra/issues/92)) ([bf1100c](https://github.com/ErrorCollector/ansible-infra/commit/bf1100c6445593c87d2babeb7c0d592c62c2c4cb))
+
 ## [0.6.4](https://github.com/ErrorCollector/ansible-infra/compare/gitlab-v0.6.3...gitlab-v0.6.4) (2026-12-15)
 
 
