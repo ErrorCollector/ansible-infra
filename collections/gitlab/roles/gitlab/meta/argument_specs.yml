@@ -6,6 +6,7 @@ argument_specs:
               Under GitLab CI it only deploys in a job with INFRA_GITLAB_SERVER=true (dry runs are fine); the domain
               playbook errorcollector.gitlab.server runs it.
             - Backs up the running GitLab before a version change and waits until it is healthy again.
+            - Timer gitlab-cert-renew as fallback for the Let's Encrypt renewal (reconfigure shortly before expiry).
             - A new version or omnibus config recreates GitLab (minutes of downtime). Update the runners afterwards.
         options:
             gitlab_hostname:
@@ -61,6 +62,19 @@ argument_specs:
             gitlab_compose_extra_services:
                 type: dict
                 description: More services of the compose project (name → definition), e.g. a backup sidecar.
+            gitlab_cert_renew_enabled:
+                type: bool
+                description: Timer gitlab-cert-renew that runs gitlab-ctl reconfigure when the certificate expires soon;
+                    false removes it.
+            gitlab_cert_renew_days:
+                type: int
+                description: Days before expiry from which the timer runs a reconfigure (below the 30 days of Omnibus).
+            gitlab_cert_renew_oncalendar:
+                type: str
+                description: OnCalendar of the timer.
+            gitlab_cert_renew_randomized_delay:
+                type: int
+                description: RandomizedDelaySec of the timer.
             gitlab_backup_s3_bucket:
                 type: str
                 required: true
