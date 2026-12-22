@@ -1,0 +1,55 @@
+# Fallback for the Let's Encrypt renewal: gitlab-cert-renew.timer runs gitlab-ctl reconfigure when the certificate
+# expires within gitlab_cert_renew_days (see templates/gitlab-cert-renew.sh.j2)
+-   name: Deploy certificate renewal script
+    ansible.builtin.template:
+        src: gitlab-cert-renew.sh.j2
+        dest: /usr/local/bin/gitlab-cert-renew.sh
+        mode: "0755"
+    when: gitlab_cert_renew_enabled | bool
+
+-   name: Deploy certificate renewal systemd units
+    ansible.builtin.template:
+        src: "gitlab-cert-renew.{{ item }}.j2"
+        dest: "/etc/systemd/system/gitlab-cert-renew.{{ item }}"
+        mode: "0644"
+    loop:
+        - service
+        - timer
+    notify: Restart gitlab cert renew timer
+    when: gitlab_cert_renew_enabled | bool
+
+-   name: Enable certificate renewal timer
+    ansible.builtin.systemd_service:
+        name: gitlab-cert-renew.timer
+        enabled: true
+        state: started
+        daemon_reload: true
+    # the unit files do not exist yet in --check mode
+    ignore_errors: "{{ ansible_check_mode }}"
+    when: gitlab_cert_renew_enabled | bool
+
+-   name: Read the certificate renewal timer
+    ansible.builtin.stat:
+        path: /etc/systemd/system/gitlab-cert-renew.timer
+    register: gitlab_cert_renew_timer
+    when: not gitlab_cert_renew_enabled | bool
+
+-   name: Stop certificate renewal timer
+    ansible.builtin.systemd_service:
+        name: gitlab-cert-renew.timer
+        enabled: false
+        state: stopped
+    when:
+        - not gitlab_cert_renew_enabled | bool
+        - gitlab_cert_renew_timer.stat.exists
+
+-   name: Remove certificate renewal files
+    ansible.builtin.file:
+        path: "{{ item }}"
+        state: absent
+    loop:
+        - /etc/systemd/system/gitlab-cert-renew.timer
+        - /etc/systemd/system/gitlab-cert-renew.service
+        - /usr/local/bin/gitlab-cert-renew.sh
+    notify: Reload systemd
+    when: not gitlab_cert_renew_enabled | bool

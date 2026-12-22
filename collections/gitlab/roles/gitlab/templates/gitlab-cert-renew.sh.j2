@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Fallback for the Let's Encrypt renewal of GitLab (gitlab-cert-renew.timer).
+# The renew cron in the container (gitlab-ctl renew-le-certs) reads cached node attributes and can exit without
+# renewing on Docker installs configured by GITLAB_OMNIBUS_CONFIG (omnibus-gitlab#9850). A full reconfigure renews
+# reliably, so run one when the certificate expires within {{ gitlab_cert_renew_days }} days. Omnibus itself renews
+# 30 days ahead, keep gitlab_cert_renew_days below that.
+set -euo pipefail
+
+cert="{{ gitlab_home }}/config/ssl/{{ gitlab_hostname }}.crt"
+seconds=$(( {{ gitlab_cert_renew_days }} * 86400 ))
+
+if [[ ! -f "$cert" ]]; then
+    echo "No certificate at $cert, nothing to renew"
+    exit 0
+fi
+
+if openssl x509 -checkend "$seconds" -noout -in "$cert" >/dev/null; then
+    echo "Certificate valid for more than {{ gitlab_cert_renew_days }} days: $(openssl x509 -enddate -noout -in "$cert")"
+    exit 0
+fi
+
+echo "Certificate expires within {{ gitlab_cert_renew_days }} days, running gitlab-ctl reconfigure"
+cd "{{ gitlab_dir }}"
+docker compose exec -T gitlab gitlab-ctl reconfigure
+
+if ! openssl x509 -checkend "$seconds" -noout -in "$cert" >/dev/null; then
+    echo "Certificate still expires within {{ gitlab_cert_renew_days }} days after reconfigure: $(openssl x509 -enddate -noout -in "$cert")" >&2
+    exit 1
+fi
+echo "Certificate renewed: $(openssl x509 -enddate -noout -in "$cert")"

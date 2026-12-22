@@ -19,5 +19,8 @@
 -   name: GitLab
     ansible.builtin.import_tasks: gitlab.yml
 
+-   name: Certificate renewal fallback
+    ansible.builtin.import_tasks: cert_renew.yml
+
 -   name: Backups
     ansible.builtin.import_tasks: backup.yml

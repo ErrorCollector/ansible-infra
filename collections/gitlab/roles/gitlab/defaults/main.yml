@@ -39,6 +39,14 @@ gitlab_wait_timeout: 900
 #           env_file: [.env]
 gitlab_compose_extra_services: {}
 
+# Let's Encrypt fallback (gitlab-cert-renew.timer): gitlab-ctl reconfigure when the certificate expires within
+# gitlab_cert_renew_days. Omnibus renews 30 days ahead itself, its renew cron can silently do nothing on Docker
+# installs (omnibus-gitlab#9850). Keep the days below 30. false removes the timer.
+gitlab_cert_renew_enabled: true
+gitlab_cert_renew_days: 21
+gitlab_cert_renew_oncalendar: "*-*-* 04:00:00"
+gitlab_cert_renew_randomized_delay: 1800
+
 # Cron backups to S3
 gitlab_backup_logfile: /var/log/gitlab-backup.log
 gitlab_backup_aws_access_key_id: "{{ gitlab_rails_backup_upload_connection_aws_access_key_id | default('') }}"

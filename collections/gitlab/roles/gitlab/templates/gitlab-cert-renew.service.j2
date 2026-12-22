@@ -1,0 +1,12 @@
+[Unit]
+Description=GitLab certificate renewal fallback (reconfigure when it expires within {{ gitlab_cert_renew_days }} days)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/gitlab-cert-renew.sh
+# A reconfigure takes minutes, the default of 90s would stop it in the middle
+TimeoutStartSec=1800
+StandardOutput=journal
+StandardError=journal

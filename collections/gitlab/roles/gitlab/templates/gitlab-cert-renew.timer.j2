@@ -1,0 +1,10 @@
+[Unit]
+Description=GitLab certificate renewal fallback ({{ gitlab_cert_renew_oncalendar }})
+
+[Timer]
+OnCalendar={{ gitlab_cert_renew_oncalendar }}
+Persistent=true
+RandomizedDelaySec={{ gitlab_cert_renew_randomized_delay }}
+
+[Install]
+WantedBy=timers.target

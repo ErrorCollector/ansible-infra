@@ -15,7 +15,7 @@ collections:
 
 | Role | Tags | Inventory group | |
 |---|---|---|---|
-| `errorcollector.gitlab.gitlab` | `gitlab`, `gitlab_server` | `gitlab_server` | GitLab CE (omnibus) with registry metadata database and backup cron jobs; **own CI button or local deploys only** |
+| `errorcollector.gitlab.gitlab` | `gitlab`, `gitlab_server` | `gitlab_server` | GitLab CE (omnibus) with registry metadata database, backup cron jobs and certificate renewal timer; **own CI button or local deploys only** |
 | `errorcollector.gitlab.gitlab_runner` | `gitlab`, `gitlab_runner` | `gitlab_runners` | GitLab Runner (docker executor), local or S3 cache, optional ECR pull, optional Docker data volume, cleanup timer |
 
 The project `site.yml` imports `errorcollector.gitlab.site` (runners). Docker is only restarted when `daemon.json` or the
@@ -37,6 +37,12 @@ GitLab there is no pipeline left, so the local deploy stays the fallback. Deploy
 Before a version change the role backs up the running GitLab (`gitlab-ctl backup-etc`, `gitlab-backup create` with
 `SKIP=registry,artifacts` to `backup_upload_connection`; `gitlab_backup_before_upgrade`). Config changes do not
 trigger it.
+
+The timer `gitlab-cert-renew` checks the certificate of `gitlab_hostname` daily and runs `gitlab-ctl reconfigure` when
+it expires within `gitlab_cert_renew_days` (21). The renew cron inside the container can exit without renewing on
+Docker installs ([omnibus-gitlab#9850](https://gitlab.com/gitlab-org/omnibus-gitlab/-/work_items/9850)); a reconfigure
+renews reliably. Set `letsencrypt['enable'] = true` in `gitlab_omnibus_config` as well: auto-enabled Let's Encrypt
+can switch itself off once certificate files exist. `gitlab_cert_renew_enabled: false` removes the timer.
 
 ```yaml
 # .gitlab-ci.yml of the project (include of errorcollector.base)
