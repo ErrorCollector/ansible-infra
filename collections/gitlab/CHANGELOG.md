@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/ErrorCollector/ansible-infra/compare/gitlab-v0.6.5...gitlab-v0.7.0) (2026-12-22)
+
+
+### Features
+
+* **gitlab:** add certificate renewal fallback timer ([#97](https://github.com/ErrorCollector/ansible-infra/issues/97)) ([f405b0f](https://github.com/ErrorCollector/ansible-infra/commit/f405b0f6714fa5c43cd1c69baecac169e29560e3))
+
 ## [0.6.5](https://github.com/ErrorCollector/ansible-infra/compare/gitlab-v0.6.4...gitlab-v0.6.5) (2026-12-18)
 
 
